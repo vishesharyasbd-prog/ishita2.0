@@ -1,0 +1,389 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061009">
+<title>Ishita Special | Cricket Updates</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root {
+  --green:#a5ff38;
+  --gold:#ffd45a;
+  --bg:#061009;
+}
+
+body {
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 5%,rgba(142,255,43,.17),transparent 38%),
+    radial-gradient(ellipse at 90% 85%,rgba(255,196,48,.12),transparent 34%),
+    linear-gradient(145deg,#030a05,#0a1c0d 52%,#050b06);
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.17;
+  background-image:
+    linear-gradient(rgba(180,255,120,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,255,120,.08) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+
+.wrapper {
+  width:100%;
+  max-width:430px;
+  position:relative;
+  z-index:1;
+}
+
+.card {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:24px 20px 17px;
+  border:1px solid rgba(194,255,106,.4);
+  border-radius:25px;
+  background:linear-gradient(155deg,rgba(19,48,23,.96),rgba(5,17,9,.97) 68%);
+  box-shadow:
+    0 0 28px rgba(122,255,48,.16),
+    0 18px 55px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.card:before {
+  content:"";
+  position:absolute;
+  width:190%;
+  height:85px;
+  top:-35px;
+  left:-45%;
+  transform:rotate(-13deg);
+  background:linear-gradient(90deg,transparent,rgba(206,255,131,.10),transparent);
+  animation:sweep 5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.topline {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border:1px solid rgba(255,212,90,.45);
+  border-radius:30px;
+  color:#fff1a6;
+  background:rgba(255,205,69,.08);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.live-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+  animation:pulse 1.4s infinite;
+}
+
+.logo-ring {
+  width:116px;
+  height:116px;
+  margin:17px auto 12px;
+  padding:4px;
+  border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    var(--green),
+    var(--gold),
+    #fff4ad,
+    var(--green),
+    #3c9d28
+  );
+  box-shadow:0 0 18px rgba(157,255,54,.45),
+             0 0 36px rgba(255,212,90,.16);
+  animation:ringGlow 3s ease-in-out infinite;
+}
+
+.logo-ring img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid #0b1b0c;
+  background:#102412;
+}
+
+h1 {
+  margin:0;
+  font-family:'Anton',sans-serif;
+  font-size:clamp(39px,11vw,52px);
+  line-height:.98;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  background:linear-gradient(
+    180deg,
+    #fffbd1 0%,
+    #ffd84e 38%,
+    #aaff45 95%
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,211,67,.26));
+}
+
+.subtitle {
+  margin:9px 0 15px;
+  color:#d5e8c7;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.highlights {
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.chip {
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  color:#eaffd6;
+  border:1px solid rgba(157,255,54,.25);
+  background:linear-gradient(
+    135deg,
+    rgba(124,255,48,.12),
+    rgba(255,211,73,.07)
+  );
+}
+
+.chip.gold {
+  color:#ffe9a0;
+  border-color:rgba(255,212,90,.35);
+}
+ .join-btn {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:58px;
+  padding:14px 18px;
+  border-radius:13px;
+  color:#102006;
+  text-decoration:none;
+  text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1.4px;
+  background:linear-gradient(
+    105deg,
+    #a5ff38 0%,
+    #e7ff79 40%,
+    #ffd34f 100%
+  );
+  border:1px solid rgba(255,255,220,.8);
+  box-shadow:
+    0 0 18px rgba(157,255,54,.36),
+    0 7px 0 #4e761b,
+    0 13px 25px rgba(0,0,0,.35);
+  animation:buttonPulse 2.2s ease-in-out infinite;
+  transition:.18s ease;
+}
+
+.join-btn:active {
+  transform:translateY(3px) scale(.985);
+}
+
+.telegram-icon {
+  width:23px;
+  height:23px;
+  fill:currentColor;
+}
+
+.note {
+  margin-top:14px;
+  color:#a9bea3;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.footer {
+  margin-top:17px;
+  padding-top:12px;
+  border-top:1px solid rgba(185,255,131,.13);
+  color:#9db293;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.footer strong {
+  color:var(--gold);
+  text-shadow:0 0 9px rgba(255,212,90,.3);
+}
+
+.spark {
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#eaff9b;
+  box-shadow:0 0 10px 2px rgba(199,255,99,.7);
+  animation:float 4s ease-in-out infinite;
+}
+
+.s1 {top:20%;left:8%;}
+.s2 {top:37%;right:8%;animation-delay:1s;}
+.s3 {bottom:20%;left:12%;animation-delay:2s;}
+
+@keyframes pulse {
+  50% {opacity:.45;transform:scale(.75);}
+}
+
+@keyframes ringGlow {
+  50% {
+    box-shadow:0 0 25px rgba(157,255,54,.62),
+               0 0 45px rgba(255,212,90,.24);
+  }
+}
+
+@keyframes buttonPulse {
+  50% {
+    box-shadow:0 0 25px rgba(157,255,54,.55),
+               0 7px 0 #4e761b,
+               0 13px 25px rgba(0,0,0,.35);
+  }
+}
+
+@keyframes sweep {
+  0%,100% {
+    transform:translateX(-12%) rotate(-13deg);
+    opacity:.2;
+  }
+  50% {
+    transform:translateX(12%) rotate(-13deg);
+    opacity:.8;
+  }
+}
+
+@keyframes float {
+  0%,100% {
+    transform:translateY(0);
+    opacity:.35;
+  }
+  50% {
+    transform:translateY(-12px);
+    opacity:1;
+  }
+}
+
+@media(max-width:360px) {
+  .card {padding:20px 15px 15px;}
+  .logo-ring {width:100px;height:100px;}
+  h1 {font-size:39px;}
+  .chip {padding:6px 8px;font-size:10px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrapper">
+
+<section class="card">
+
+<span class="spark s1"></span>
+<span class="spark s2"></span>
+<span class="spark s3"></span>
+
+<div class="topline">
+  <span class="live-dot"></span>
+  Cricket Match Desk
+</div>
+
+<div class="logo-ring">
+  <img
+    src="https://i.postimg.cc/ydHqxs9b/IMG-20261227-204400-940.jpg"
+    alt="Ishita Special Logo"
+  >
+</div>
+
+<h1>Ishita Special</h1>
+
+<p class="subtitle">
+  Cricket • Toss • Match Updates
+</p>
+
+<div class="highlights">
+  <span class="chip">TOSS UPDATES</span>
+  <span class="chip gold">MATCH ANALYSIS</span>
+  <span class="chip">CRICKET INSIGHTS</span>
+</div>
+
+<a
+  class="join-btn"
+  href="https://t.me/+3Yj553Rjgm41MzBl"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <svg class="telegram-icon" viewBox="0 0 24 24">
+    <path d="M21.7 4.3 18.5 20c-.2 1.1-.8 1.3-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 14.2l-4.5-1.4c-1-.3-1-1 .2-1.5L20.4 4.1c.9-.3 1.6.2 1.3.2Z"/>
+  </svg>
+  JOIN TELEGRAM
+</a>
+
+<p class="note">
+  Get the latest cricket updates in one place
+</p>
+
+<div class="footer">
+  Ads managed by <strong>@selix_owner</strong>
+</div>
+
+</section>
+</main>
+
+</body>
+</html>
